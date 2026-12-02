@@ -21,6 +21,15 @@ def main() -> int:
     if "#" in ENTRY:
         print("entry must not contain a hashtag", file=sys.stderr)
         return 1
+    # Single-sentence guard: exactly one terminal punctuation mark,
+    # and it must be the final character of the entry.
+    terminal = [c for c in ENTRY if c in ".!?"]
+    if len(terminal) != 1 or ENTRY[-1] not in ".!?":
+        print("entry must be a single sentence ending in . ! or ?", file=sys.stderr)
+        return 1
+    if ENTRY.strip() != ENTRY:
+        print("entry must not have leading/trailing whitespace", file=sys.stderr)
+        return 1
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
